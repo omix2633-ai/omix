@@ -33,13 +33,13 @@
         .app-icon {
             width: 100px;
             height: 100px;
-            background: linear-gradient(135deg, #00c853, #009624);
+            background: linear-gradient(135deg, #00b4db, #0083b0); /* رنگ آبی جدید */
             border-radius: 25px;
             margin: 0 auto 20px auto;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 8px 15px rgba(0, 200, 83, 0.3);
+            box-shadow: 0 8px 15px rgba(0, 180, 219, 0.3);
         }
 
         .app-icon span {
@@ -81,7 +81,7 @@
             content: '✓';
             position: absolute;
             right: 0;
-            color: #00c853;
+            color: #0083b0; /* رنگ تیک‌ها هم آبی شد */
             font-weight: bold;
             font-size: 16px;
         }
@@ -90,7 +90,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #00c853;
+            background-color: #0083b0; /* رنگ دکمه آبی شد */
             color: white;
             text-decoration: none;
             padding: 15px 20px;
@@ -98,18 +98,20 @@
             font-size: 18px;
             font-weight: bold;
             transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0, 200, 83, 0.4);
+            box-shadow: 0 5px 15px rgba(0, 131, 176, 0.4);
         }
 
         .btn-download:hover {
-            background-color: #009624;
+            background-color: #00607f;
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 200, 83, 0.6);
+            box-shadow: 0 8px 20px rgba(0, 131, 176, 0.6);
         }
-
-        .btn-download img {
-            width: 24px;
-            margin-left: 10px;
+        
+        .support-text {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #888;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -133,6 +135,11 @@
         <a href="https://myket.ir/app/com.htmltoapk.omix" class="btn-download" target="_blank">
             دریافت از مایکت
         </a>
+        
+        <!-- متن پشتیبانی که اضافه کردیم -->
+        <div class="support-text">
+            پشتیبانی: 09123456789
+        </div>
     </div>
 
 </body>
