@@ -1,146 +1,566 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ساخت وب Omix | دریافت از مایکت</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساخت وب Omix | ساخت برنامه بدون کدنویسی</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
 
-        body {
-            font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
-            background-color: #f0f2f5;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            color: #333;
-        }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+  }
 
-        .card {
-            background-color: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            width: 90%;
-            max-width: 400px;
-            padding: 40px 20px;
-            text-align: center;
-            margin: 20px;
-        }
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --accent: #06b6d4;
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+  }
 
-        .app-icon {
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, #00b4db, #0083b0); /* رنگ آبی جدید */
-            border-radius: 25px;
-            margin: 0 auto 20px auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 8px 15px rgba(0, 180, 219, 0.3);
-        }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
 
-        .app-icon span {
-            color: white;
-            font-size: 40px;
-            font-weight: 900;
-        }
+  /* ===== Header / Hero ===== */
+  .hero {
+    position: relative;
+    padding: 60px 20px 50px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 0%, #1e3a8a 0%, var(--bg) 70%);
+    overflow: hidden;
+  }
 
-        h1 {
-            font-size: 24px;
-            margin: 0 0 10px 0;
-            color: #1a1a1a;
-            font-weight: 900;
-        }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(6,182,212,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(37,99,235,0.2) 0%, transparent 40%);
+    pointer-events: none;
+  }
 
-        p {
-            font-size: 15px;
-            color: #666;
-            line-height: 1.8;
-            margin-bottom: 30px;
-        }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+  }
 
-        .features {
-            text-align: right;
-            margin-bottom: 30px;
-            padding: 0 10px;
-        }
+  .badge {
+    display: inline-block;
+    background: rgba(6,182,212,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(6,182,212,0.4);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
 
-        .features li {
-            font-size: 14px;
-            margin-bottom: 10px;
-            color: #444;
-            list-style-type: none;
-            position: relative;
-            padding-right: 25px;
-        }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
 
-        .features li::before {
-            content: '✓';
-            position: absolute;
-            right: 0;
-            color: #0083b0; /* رنگ تیک‌ها هم آبی شد */
-            font-weight: bold;
-            font-size: 16px;
-        }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #60a5fa, #06b6d4, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
-        .btn-download {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #0083b0; /* رنگ دکمه آبی شد */
-            color: white;
-            text-decoration: none;
-            padding: 15px 20px;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0, 131, 176, 0.4);
-        }
+  .hero .subtitle {
+    font-size: clamp(1rem, 3.5vw, 1.3rem);
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 30px;
+    font-weight: 500;
+  }
 
-        .btn-download:hover {
-            background-color: #00607f;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 131, 176, 0.6);
-        }
-        
-        .support-text {
-            margin-top: 25px;
-            font-size: 14px;
-            color: #888;
-            font-weight: bold;
-        }
-    </style>
+  .hero .highlight {
+    color: #fbbf24;
+    font-weight: 700;
+  }
+
+  /* ===== CTA Buttons ===== */
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    text-decoration: none;
+    padding: 16px 38px;
+    border-radius: 14px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    box-shadow: 0 10px 30px rgba(37,99,235,0.4);
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 16px 40px rgba(6,182,212,0.55);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 15px 28px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: 0.25s;
+  }
+
+  .btn-secondary:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  .meta-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 28px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .meta-info span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== Sections ===== */
+  section {
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .section-title .grad {
+    background: linear-gradient(135deg, #60a5fa, #06b6d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    font-size: 1rem;
+  }
+
+  /* ===== Feature Cards ===== */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 36px rgba(6,182,212,0.18);
+  }
+
+  .feature-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .feature-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    color: #e2e8f0;
+    font-weight: 800;
+  }
+
+  .feature-card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+
+  /* ===== Why List ===== */
+  .why-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    list-style: none;
+  }
+
+  .why-list li {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    transition: 0.25s;
+  }
+
+  .why-list li:hover {
+    border-color: #22c55e;
+    color: #fff;
+  }
+
+  .why-list li::before {
+    content: '✓';
+    color: #22c55e;
+    font-weight: 900;
+    font-size: 1.1rem;
+  }
+
+  /* ===== New Version Box ===== */
+  .version-box {
+    background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(6,182,212,0.12));
+    border: 1px solid rgba(6,182,212,0.35);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .version-box h3 {
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .version-box ul {
+    list-style: none;
+  }
+
+  .version-box ul li {
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(148,163,184,0.2);
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .version-box ul li:last-child { border-bottom: none; }
+
+  .version-box ul li::before {
+    content: '✨';
+    flex-shrink: 0;
+  }
+
+  /* ===== Quote ===== */
+  .quote {
+    text-align: center;
+    padding: 50px 20px;
+    font-size: clamp(1.05rem, 3.5vw, 1.35rem);
+    font-weight: 700;
+    color: #e2e8f0;
+    background: radial-gradient(circle at 50% 50%, rgba(37,99,235,0.12), transparent 70%);
+    line-height: 2;
+  }
+
+  .quote .flag { font-size: 1.6rem; display: block; margin-bottom: 14px; }
+
+  /* ===== Final CTA ===== */
+  .final-cta {
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(180deg, transparent, rgba(37,99,235,0.08));
+  }
+
+  .final-cta h2 {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .final-cta p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.85rem;
+    color: #64748b;
+    border-top: 1px solid var(--border);
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 600px) {
+    .hero { padding: 45px 16px 40px; }
+    section { padding: 45px 16px; }
+    .btn-primary { width: 100%; justify-content: center; padding: 16px 24px; }
+    .btn-secondary { width: 100%; justify-content: center; }
+    .meta-info { gap: 12px; font-size: 0.82rem; }
+  }
+</style>
 </head>
 <body>
 
-    <div class="card">
-        <div class="app-icon">
-            <span>O</span>
-        </div>
-        
-        <h1>ساخت وب Omix</h1>
-        <p>سریع‌ترین و آسان‌ترین راه برای تبدیل ایده‌های شما به یک وب‌سایت حرفه‌ای. همین حالا اپلیکیشن ما را دریافت کنید!</p>
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge">🚀 نسخه ۱.۶ منتشر شد</span>
+    <h1>ساخت وب Omix</h1>
+    <p class="subtitle">
+      ساخت برنامه بدون کدنویسی! دنیای برنامه‌سازی، بازی‌سازی و طراحی رو مستقیماً در گوشی اندرویدی خودت تجربه کن.
+    </p>
+    <p class="subtitle" style="font-size:1rem;">
+      فکر می‌کنی برای ساخت اپلیکیشن حتماً به کامپیوتر نیاز داری؟ <span class="highlight">دیگه نه!</span>
+    </p>
 
-        <ul class="features">
-            <li>رابط کاربری ساده و آسان</li>
-            <li>پشتیبانی از قالب‌های متنوع</li>
-            <li>سرعت بالا و بهینه‌سازی شده</li>
-        </ul>
-
-        <!-- لینک دانلود از مایکت -->
-        <a href="https://myket.ir/app/com.htmltoapk.omix" class="btn-download" target="_blank">
-            دریافت از مایکت
-        </a>
-        
-        <!-- متن پشتیبانی که اضافه کردیم -->
-        <div class="support-text">
-            پشتیبانی: 09123456789
-        </div>
+    <div class="cta-group">
+      <a class="btn-primary" href="https://myket.ir/app/com.htmltoapk.omix" target="_blank" rel="noopener">
+        ⬇️ دریافت از مایکت
+      </a>
+      <a class="btn-secondary" href="#features">مشاهده قابلیت‌ها</a>
     </div>
+
+    <div class="meta-info">
+      <span>📦 حجم: ۶ مگابایت</span>
+      <span>🔖 نسخه: ۱.۶</span>
+      <span>🏷️ ابزارهای کاربردی</span>
+      <span>📲 اندروید</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== FEATURES ===== -->
+<section id="features">
+  <h2 class="section-title"><span class="grad">✨ قابلیت‌های کلیدی</span></h2>
+  <p class="section-sub">یک استودیو، هزاران ایده، بی‌نهایت امکان!</p>
+
+  <div class="features">
+
+    <div class="feature-card">
+      <span class="feature-icon">🤖</span>
+      <h3>دستیار هوشمند Omini</h3>
+      <p>ایده‌ات رو به زبان ساده توضیح بده و از هوش مصنوعی برای ساخت پروژه کمک بگیر. مثلاً: «یک بازی کوییز درباره فضا با ۸ سؤال بساز.»</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🎮</span>
+      <h3>موتور بازیسازی Omix Engine</h3>
+      <p>ساخت بازی‌های سه‌بعدی با محیط بازیسازی بلوکی، طراحی منطق بازی و استفاده از بلوک‌های برنامه‌نویسی.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">💻</span>
+      <h3>زبان برنامه‌نویسی Ojax</h3>
+      <p>کدنویسی با تگ‌های فارسی و دریافت خروجی HTML یا APK — برنامه‌نویسی اختصاصی Omix.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🧰</span>
+      <h3>جعبه‌ابزار با ۲۳ ابزار کاربردی</h3>
+      <p>تبدیل رنگ HEX/RGB/HSL، ساخت گرادیان و سایه CSS، لورم ایپسوم فارسی، Base64، ابزار JSON، تایمر پومودورو و...</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🎨</span>
+      <h3>استودیوی انیمیشن و ساخت تم</h3>
+      <p>به پروژه‌هات حرکت، چرخش و زندگی ببخش و ظاهر برنامه رو با رنگ، فونت و گردی گوشه‌ها کامل شخصی‌سازی کن.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🖥️</span>
+      <h3>استودیوی ساخت اپلیکیشن پیشرفته</h3>
+      <p>طراحی بصری، ساخت صفحات، طراحی منطق برنامه و استفاده از کد — همه در یک محیط حرفه‌ای.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🎯</span>
+      <h3>استودیو بازیسازی ۲D</h3>
+      <p>بازی‌های دوبعدی طراحی کن، مراحل بساز، دشمنان و موانع قرار بده و نتیجه رو آزمایش کن.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🧩</span>
+      <h3>OKL و OKX</h3>
+      <p>تبدیل کد HTML به بلوک‌های قابل ویرایش (OKL) و اجرای زنده کدها با بررسی خطا (OKX).</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">📄</span>
+      <h3>قالب‌های آماده وبلاگ و سایت</h3>
+      <p>با قالب‌های آماده وبلاگ، آموزشی و خبری پروژه بساز، محتوا بنویس و خروجی APK بگیر.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">📱</span>
+      <h3>خروجی APK</h3>
+      <p>پروژه‌های مبتنی بر وب یا لینک‌های موردنظرت رو وارد فرایند ساخت کن و فایل نصبی اندروید بگیر.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🤖</span>
+      <h3>ساخت ربات گفت‌وگومحور</h3>
+      <p>ربات خودت رو با سیستم سؤال و جواب بساز و بلوک‌های آن را شخصی‌سازی کن.</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🧱</span>
+      <h3>ساخت از صفر (شبیه Sketchware)</h3>
+      <p>با محیط بلوکی، ویجت‌ها، صفحات و بلوک‌های منطقی رو از ابتدا طراحی کن.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== WHY ===== -->
+<section>
+  <h2 class="section-title"><span class="grad">💎 چرا Omix HTML؟</span></h2>
+  <p class="section-sub">همه‌چیز در یک اپلیکیشن</p>
+
+  <ul class="why-list">
+    <li>بدون نیاز به کامپیوتر</li>
+    <li>محیط مدیریت پروژه</li>
+    <li>موتور بازیسازی Omix Engine</li>
+    <li>دستیار هوشمند Omini</li>
+    <li>زبان برنامه‌نویسی Ojax</li>
+    <li>امکانات بازیسازی سه‌بعدی</li>
+    <li>استودیوی انیمیشن</li>
+    <li>ساخت ربات</li>
+    <li>ساخت ویجت و بلوک کد</li>
+    <li>طراحی و شخصی‌سازی تم</li>
+    <li>ابزارهای HTML و CSS</li>
+    <li>اجرای کد با OKX</li>
+    <li>تبدیل کد به بلوک با OKL</li>
+    <li>پروژه‌های آماده و نمونه</li>
+    <li>امکانات خروجی APK</li>
+    <li>حالت روشن و تاریک</li>
+  </ul>
+</section>
+
+<!-- ===== VERSION 1.6 ===== -->
+<section>
+  <h2 class="section-title"><span class="grad">🆕 جدید در نسخه ۱.۶</span></h2>
+  <p class="section-sub">به‌روزرسانی ۱۴۰۵/۰۹/۰۷</p>
+
+  <div class="version-box">
+    <h3>تغییرات این نسخه</h3>
+    <ul>
+      <li>اضافه شدن بخش ساخت برنامه حرفه‌ای مناسب برای کسب درآمد و انتشار</li>
+      <li>اضافه شدن بخش کدنویسی برای حرفه‌ای‌ها (پایتون و HTML) با پیش‌نمایش زنده و خروجی APK</li>
+      <li>رفع باگ‌ها و مشکلات گزارش‌شده</li>
+      <li>خروجی APK تمیزتر</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== QUOTE ===== -->
+<div class="quote">
+  <span class="flag">🇮🇷</span>
+  ساخته‌شده با عشق برای ایرانیان<br>
+  «برای ساختن ایده‌های بزرگ همیشه به تجهیزات گران‌قیمت نیاز نیست؛<br>
+  گاهی یک گوشی، یک ایده و کمی خلاقیت کافیه!»
+</div>
+
+<!-- ===== FINAL CTA ===== -->
+<div class="final-cta">
+  <h2>🚀 همین حالا رایگان نصب کنید!</h2>
+  <p>شروع ساختن فقط یک کلیک فاصله داره.</p>
+  <div class="cta-group">
+    <a class="btn-primary" href="https://myket.ir/app/com.htmltoapk.omix" target="_blank" rel="noopener">
+      ⬇️ دریافت از مایکت
+    </a>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  ساخته‌شده توسط <strong>Omix Dev</strong> — بخشی از اکوسیستم فناوری Omix<br>
+  <a href="https://myket.ir/app/com.htmltoapk.omix" target="_blank" rel="noopener">صفحه برنامه در مایکت</a>
+</footer>
 
 </body>
 </html>
