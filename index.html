@@ -389,7 +389,7 @@
 <!-- ===== HERO ===== -->
 <header class="hero">
   <div class="hero-inner">
-    <span class="badge">🚀 نسخه ۱.۶ منتشر شد</span>
+    <span class="badge">🚀 نسخه ۱.۷ منتشر شد</span>
     <h1>ساخت وب Omix</h1>
     <p class="subtitle">
       ساخت برنامه بدون کدنویسی! دنیای برنامه‌سازی، بازی‌سازی و طراحی رو مستقیماً در گوشی اندرویدی خودت تجربه کن.
@@ -407,7 +407,7 @@
 
     <div class="meta-info">
       <span>📦 حجم: ۶ مگابایت</span>
-      <span>🔖 نسخه: ۱.۶</span>
+      <span>🔖 نسخه: ۱.۷</span>
       <span>🏷️ ابزارهای کاربردی</span>
       <span>📲 اندروید</span>
     </div>
@@ -523,7 +523,7 @@
 
 <!-- ===== VERSION 1.6 ===== -->
 <section>
-  <h2 class="section-title"><span class="grad">🆕 جدید در نسخه ۱.۶</span></h2>
+  <h2 class="section-title"><span class="grad">🆕 جدید در نسخه ۱.۷</span></h2>
   <p class="section-sub">به‌روزرسانی ۱۴۰۵/۰۹/۰۷</p>
 
   <div class="version-box">
@@ -561,6 +561,147 @@
   ساخته‌شده توسط <strong>Omix Dev</strong> — بخشی از اکوسیستم فناوری Omix<br>
   <a href="https://myket.ir/app/com.htmltoapk.omix" target="_blank" rel="noopener">صفحه برنامه در مایکت</a>
 </footer>
+<script>
+const display = document.getElementById('display');
+    const keys = document.querySelectorAll('button');
+    let input = '';
+    let memory = null;
 
-</body>
-</html>
+    function update() { display.textContent = input || '0'; }
+
+    function safeEval(expr) {
+      try {
+        // امیدواریم که دستوراتی را به صورت امن آزمایش کنیم
+        return Function('"use strict";return (' + expr + ')')();
+      } catch(e){ return 'خطا'; }
+    }
+
+    function calcExpression(expr) {
+      // تبدیل توابع
+      expr = expr.replace(/sqrt/g,'Math.sqrt')
+                 .replace(/pow/g,'Math.pow')
+                 .replace(/sin/g,'Math.sin')
+                 .replace(/cos/g,'Math.cos')
+                 .replace(/tan/g,'Math.tan')
+                 .replace(/log/g,'Math.log10')
+                 .replace(/%/g,'/100');
+      return safeEval(expr);
+    }
+
+    keys.forEach(b=>{
+      b.addEventListener('click',()=>{
+        const val = b.getAttribute('data-val');
+        const op  = b.getAttribute('data-op');
+        if(val){ input+=val; update(); }
+        else if(op){
+          if(op==='clear'){ input=''; update(); }
+          else if(op==='equals'){
+            const result = calcExpression(input);
+            input = (typeof result==='number'?result:'خطا');
+            update();
+          }
+          else if(op==='sqrt' || op==='pow'){
+            input+='(';
+          }else{
+            input+=op;
+          }
+        }
+      })
+    })
+</script>
+<script>
+const display = document.getElementById('display');
+    const keys = document.querySelectorAll('button');
+    let input = '';
+    let memory = null;
+
+    function update() { display.textContent = input || '0'; }
+
+    function safeEval(expr) {
+      try {
+        // امیدواریم که دستوراتی را به صورت امن آزمایش کنیم
+        return Function('"use strict";return (' + expr + ')')();
+      } catch(e){ return 'خطا'; }
+    }
+
+    function calcExpression(expr) {
+      // تبدیل توابع
+      expr = expr.replace(/sqrt/g,'Math.sqrt')
+                 .replace(/pow/g,'Math.pow')
+                 .replace(/sin/g,'Math.sin')
+                 .replace(/cos/g,'Math.cos')
+                 .replace(/tan/g,'Math.tan')
+                 .replace(/log/g,'Math.log10')
+                 .replace(/%/g,'/100');
+      return safeEval(expr);
+    }
+
+    keys.forEach(b=>{
+      b.addEventListener('click',()=>{
+        const val = b.getAttribute('data-val');
+        const op  = b.getAttribute('data-op');
+        if(val){ input+=val; update(); }
+        else if(op){
+          if(op==='clear'){ input=''; update(); }
+          else if(op==='equals'){
+            const result = calcExpression(input);
+            input = (typeof result==='number'?result:'خطا');
+            update();
+          }
+          else if(op==='sqrt' || op==='pow'){
+            input+='(';
+          }else{
+            input+=op;
+          }
+        }
+      })
+    })
+</script>
+<script>
+const display = document.getElementById('display');
+    const keys = document.querySelectorAll('button');
+    let input = '';
+    let memory = null;
+
+    function update() { display.textContent = input || '0'; }
+
+    function safeEval(expr) {
+      try {
+        // امیدواریم که دستوراتی را به صورت امن آزمایش کنیم
+        return Function('"use strict";return (' + expr + ')')();
+      } catch(e){ return 'خطا'; }
+    }
+
+    function calcExpression(expr) {
+      // تبدیل توابع
+      expr = expr.replace(/sqrt/g,'Math.sqrt')
+                 .replace(/pow/g,'Math.pow')
+                 .replace(/sin/g,'Math.sin')
+                 .replace(/cos/g,'Math.cos')
+                 .replace(/tan/g,'Math.tan')
+                 .replace(/log/g,'Math.log10')
+                 .replace(/%/g,'/100');
+      return safeEval(expr);
+    }
+
+    keys.forEach(b=>{
+      b.addEventListener('click',()=>{
+        const val = b.getAttribute('data-val');
+        const op  = b.getAttribute('data-op');
+        if(val){ input+=val; update(); }
+        else if(op){
+          if(op==='clear'){ input=''; update(); }
+          else if(op==='equals'){
+            const result = calcExpression(input);
+            input = (typeof result==='number'?result:'خطا');
+            update();
+          }
+          else if(op==='sqrt' || op==='pow'){
+            input+='(';
+          }else{
+            input+=op;
+          }
+        }
+      })
+    })
+  </script>
