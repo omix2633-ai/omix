@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساخت وب Omix - معرفی کامل قابلیت‌ها</title>
+<style>
+  :root{
+    --bg:#0f1220;
+    --card:#1a1f36;
+    --card2:#232946;
+    --accent:#4f8cff;
+    --accent2:#7b5cff;
+    --text:#e8ecf7;
+    --muted:#a0a8c0;
+    --border:#2e3654;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:Tahoma,Vazirmatn,system-ui,sans-serif;
+    background:linear-gradient(160deg,#0f1220,#161a2e 60%,#0f1220);
+    color:var(--text);
+    line-height:1.9;
+    padding:20px;
+  }
+  .wrap{max-width:900px;margin:0 auto}
+
+  /* HEADER */
+  header{
+    text-align:center;
+    padding:36px 20px;
+    background:linear-gradient(135deg,rgba(79,140,255,.18),rgba(123,92,255,.18));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    margin-bottom:24px;
+  }
+  header h1{
+    font-size:1.9rem;
+    background:linear-gradient(90deg,#4f8cff,#7b5cff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:8px;
+  }
+  header p{color:var(--muted);font-size:.98rem}
+
+  /* TAGS */
+  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .tag{
+    background:var(--card2);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:4px 12px;border-radius:99px;font-size:.8rem;
+  }
+
+  /* CTA */
+  .cta-box{
+    background:linear-gradient(135deg,#4f8cff,#7b5cff);
+    border-radius:var(--radius);
+    padding:24px;text-align:center;margin-bottom:24px;
+  }
+  .cta-box h2{font-size:1.2rem;margin-bottom:6px}
+  .cta-box p{font-size:.9rem;opacity:.9;margin-bottom:16px}
+  .btn{
+    display:inline-block;
+    background:#fff;color:#2a2f4a;
+    padding:12px 34px;border-radius:99px;
+    font-weight:bold;text-decoration:none;font-size:1rem;
+    transition:.2s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+
+  /* SECTION */
+  section{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:16px;
+  }
+  section h3{
+    font-size:1.05rem;
+    color:#8fb2ff;
+    margin-bottom:12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  ul{list-style:none}
+  li{
+    padding:6px 0;
+    color:var(--text);
+    font-size:.92rem;
+    display:flex;align-items:baseline;gap:8px;
+  }
+  li::before{content:"•";color:var(--accent);font-weight:bold}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+
+  /* FOOTER */
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:.82rem;
+    padding:24px 10px;
+  }
+  footer a{color:#8fb2ff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <h1>🚀 ساخت وب Omix</h1>
+    <p>استودیوی کامل ساخت اپلیکیشن، بازی و وب‌سایت — بدون کد نویسی، فقط با گوشی!</p>
+    <div class="tags">
+      <span class="tag">نسخه ۱.۶</span>
+      <span class="tag">۶ مگابایت</span>
+      <span class="tag">ابزارهای کاربردی</span>
+      <span class="tag">۲۰۰+ دانلود</span>
+      <span class="tag">اندروید</span>
+    </div>
+  </header>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <h2>📲 دریافت از مایکت</h2>
+    <p>برنامه ساخت وب Omix را همین حالا نصب کنید</p>
+    <a class="btn" href="https://myket.ir/app/com.htmltoapk.omix" target="_blank" rel="noopener">دریافت از مایکت</a>
+  </div>
+
+  <!-- FEATURES -->
+  <section>
+    <h3>🌟 ۱. مدیریت پروژه‌ها</h3>
+    <ul>
+      <li>ساخت پروژه جدید</li>
+      <li>مدیریت پروژه‌های شخصی</li>
+      <li>جست‌وجو و فیلتر پروژه‌ها</li>
+      <li>دسته‌بندی پروژه‌ها</li>
+      <li>مشاهده پروژه‌های اخیر</li>
+      <li>انتخاب رنگ برنامه</li>
+      <li>حالت روشن و تاریک</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🧰 ۲. جعبه ابزار — ۲۳ ابزار کاربردی</h3>
+    <div class="grid">
+      <ul>
+        <li>تبدیل رنگ (HEX، RGB، HSL)</li>
+        <li>پالت رنگ تصادفی</li>
+        <li>ساخت سایه CSS</li>
+        <li>ساخت گرادیان CSS</li>
+        <li>شمارنده متن</li>
+        <li>گردی گوشه‌ها (Border Radius)</li>
+      </ul>
+      <ul>
+        <li>لورم ایپسوم فارسی</li>
+        <li>تبدیل ارقام فارسی/انگلیسی/عربی</li>
+        <li>کدگذاری Base64</li>
+        <li>ابزار JSON</li>
+        <li>ماشین حساب</li>
+        <li>تایمر پومودورو</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>🌍 ۳. پروژه‌های آماده</h3>
+    <ul>
+      <li>دنیای سکه‌ها 3D</li>
+      <li>شبگرد 3D</li>
+      <li>بازی با منوی 3D</li>
+      <li>پلتفرمر 2D کلاسیک</li>
+      <li>دسته‌بندی‌ها: بازی، ابزار، استودیو، آموزشی</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🤖 ۴. Omini — دستیار هوشمند</h3>
+    <ul>
+      <li>توصیف ایده به زبان ساده</li>
+      <li>ساخت پروژه با کمک هوش مصنوعی</li>
+      <li>نمونه: «یک بازی کوییز درباره فضا با ۸ سؤال بساز»</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🎮 ۵. Omix Engine — موتور بازی‌سازی</h3>
+    <ul>
+      <li>محیط بازی‌سازی بلوکی</li>
+      <li>طراحی منطق بازی</li>
+      <li>استفاده از بلوک‌های برنامه‌نویسی</li>
+      <li>ساخت پروژه‌های سه‌بعدی</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>⚡ ۶. ساخت سریع</h3>
+    <ul>
+      <li>وارد کردن پروژه‌های مبتنی بر وب یا لینک</li>
+      <li>دریافت خروجی APK</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>📰 ۷. قالب وبلاگ و وب‌سایت</h3>
+    <ul>
+      <li>قالب‌های آماده وبلاگ، آموزشی و خبری</li>
+      <li>نوشتن محتوا و دریافت خروجی APK</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🎮 ۸. استودیو بازی‌سازی 2D</h3>
+    <ul>
+      <li>طراحی بازی‌های دوبعدی</li>
+      <li>ساخت مراحل، دشمنان و موانع</li>
+      <li>آزمایش و پیش‌نمایش بازی</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>💻 ۹. زبان برنامه‌نویسی Ojax</h3>
+    <ul>
+      <li>زبان اختصاصی Omix با تگ‌های فارسی</li>
+      <li>خروجی HTML یا APK</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🚀 ۱۰. استودیوی ساخت اپلیکیشن پیشرفته</h3>
+    <ul>
+      <li>طراحی بصری</li>
+      <li>ساخت صفحات</li>
+      <li>طراحی منطق برنامه</li>
+      <li>استفاده از کد</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>✏️ ۱۱. ویرایش پروژه</h3>
+    <ul>
+      <li>قالب‌های آماده: بازی، فرم، چت، گالری</li>
+      <li>شخصی‌سازی پروژه‌ها مطابق سلیقه</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🧱 ۱۲. ساخت از صفر</h3>
+    <ul>
+      <li>محیط بلوکی مشابه Sketchware</li>
+      <li>طراحی ویجت‌ها، صفحات و بلوک‌های منطقی</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🤖 ۱۳. ساخت ربات</h3>
+    <ul>
+      <li>ساخت ربات گفت‌وگومحور</li>
+      <li>سیستم سؤال و جواب</li>
+      <li>تغییر و شخصی‌سازی بلوک‌ها</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🛠️ ۱۴. ساخت ویجت و بلوک کد</h3>
+    <ul>
+      <li>ساخت دکمه و ویجت دلخواه</li>
+      <li>ترکیب طراحی و کد برای امکانات جدید</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🎬 ۱۵. استودیوی انیمیشن</h3>
+    <ul>
+      <li>حرکت، چرخش، لرزش و تغییر رنگ</li>
+      <li>جان بخشیدن به پروژه‌ها</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🎨 ۱۶. ساخت تم</h3>
+    <ul>
+      <li>انتخاب رنگ</li>
+      <li>انتخاب فونت</li>
+      <li>تنظیم گردی گوشه‌ها</li>
+      <li>طراحی دکمه‌ها</li>
+      <li>شخصی‌سازی صفحات</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>⚡ ۱۷. OKX — اجرای کد</h3>
+    <ul>
+      <li>اجرای کدهای شخصی</li>
+      <li>مشاهده نتیجه</li>
+      <li>بررسی خطاها</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🧩 ۱۸. OKL — تبدیل کد به بلوک</h3>
+    <ul>
+      <li>تبدیل HTML به بلوک‌های قابل ویرایش</li>
+      <li>مدیریت متن‌ها، دکمه‌ها و بخش‌های پروژه</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>📂 ۱۹. بازیابی پروژه‌ها</h3>
+    <ul>
+      <li>دسترسی به پروژه‌های قبلی</li>
+      <li>بازیابی پروژه‌های ذخیره‌شده</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>💎 چرا Omix HTML؟</h3>
+    <div class="grid">
+      <ul>
+        <li>مجموعه ابزارهای کاربردی</li>
+        <li>محیط مدیریت پروژه</li>
+        <li>موتور بازی‌سازی Omix Engine</li>
+        <li>دستیار هوشمند Omini</li>
+        <li>زبان برنامه‌نویسی Ojax</li>
+        <li>استودیو بازی‌سازی دوبعدی</li>
+        <li>امکانات بازی‌سازی سه‌بعدی</li>
+        <li>استودیوی انیمیشن</li>
+      </ul>
+      <ul>
+        <li>ساخت ربات</li>
+        <li>ساخت ویجت و بلوک کد</li>
+        <li>طراحی و شخصی‌سازی تم</li>
+        <li>ابزارهای HTML و CSS</li>
+        <li>اجرای کد با OKX</li>
+        <li>تبدیل کد به بلوک با OKL</li>
+        <li>پروژه‌های آماده و نمونه</li>
+        <li>امکانات خروجی APK</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>🆕 تغییرات نسخه ۱.۶</h3>
+    <ul>
+      <li>بخش ساخت برنامه حرفه‌ای برای کسب درآمد و انتشار</li>
+      <li>بخش کدنویسی پایتون و HTML با پیش‌نمایش زنده و خروجی APK</li>
+      <li>رفع باگ‌ها و مشکلات گزارش‌شده</li>
+      <li>خروجی APK تمیزتر</li>
+    </ul>
+  </section>
+
+  <!-- CTA BOTTOM -->
+  <div class="cta-box">
+    <h2>💙 Omix HTML — یک استودیو، هزاران ایده، بی‌نهایت امکان!</h2>
+    <p>ساخته‌شده با عشق برای ایرانیان</p>
+    <a class="btn" href="https://myket.ir/app/com.htmltoapk.omix" target="_blank" rel="noopener">دریافت از مایکت</a>
+  </div>
+
+  <footer>
+    منبع اطلاعات: <a href="https://myket.ir/app/com.htmltoapk.omix" target="_blank" rel="noopener">مایکت</a> — سازنده: Omix Dev
+  </footer>
+
+</div>
+</body>
+</html>
